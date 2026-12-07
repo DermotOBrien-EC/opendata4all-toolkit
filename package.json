@@ -1,0 +1,46 @@
+{
+  "name": "opendata4all",
+  "version": "0.3.0",
+  "description": "Local-first toolkit for voluntary AI interaction data donation.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DermotOBrien-EC/opendata4all-toolkit.git"
+  },
+  "homepage": "https://github.com/DermotOBrien-EC/opendata4all-toolkit#readme",
+  "bugs": {
+    "url": "https://github.com/DermotOBrien-EC/opendata4all-toolkit/issues"
+  },
+  "keywords": [
+    "ai",
+    "dataset",
+    "privacy",
+    "consent",
+    "redaction",
+    "data-donation",
+    "local-first"
+  ],
+  "bin": {
+    "od4a": "./bin/od4a.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "schemas",
+    "docs",
+    "NOTICE"
+  ],
+  "scripts": {
+    "validate": "npm run validate:schemas && npm run validate:versions && npm run validate:examples && npm run validate:secrets && npm run validate:policy && npm run validate:cli && npm run validate:templates",
+    "validate:schemas": "node scripts/check-schemas.mjs",
+    "validate:versions": "node scripts/check-schema-versions.mjs",
+    "validate:examples": "node scripts/check-examples.mjs",
+    "validate:secrets": "node scripts/check-repo-secrets.mjs",
+    "validate:policy": "node scripts/check-repo-policy.mjs",
+    "validate:cli": "node scripts/check-cli.mjs",
+    "validate:templates": "node scripts/check-policy-templates.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

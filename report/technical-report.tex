@@ -1,0 +1,1525 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={opendata4all v0.3.0 --- Technical Report},
+  pdfauthor={opendata4all maintainers},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{opendata4all v0.3.0 --- Technical Report}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Architecture, implementation, data handling, sharing, and
+permissions}
+\author{opendata4all maintainers}
+\date{2026-07-06}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introduction}\label{introduction}
+
+\textbf{opendata4all} (CLI name: \texttt{od4a}) is a local-first,
+zero-dependency Node.js toolkit for the \emph{voluntary donation of AI
+interaction data} --- the prompts, responses, and tool activity produced
+when a person works with an LLM product or coding agent --- for open
+research. This report describes, at the level of the actual code, how
+the repository is organized, how every command works, what data exists
+at each stage of the pipeline, \textbf{what data can leave the donor's
+machine, in what form, through which mechanism, to which recipients, and
+under which explicit permissions}.
+
+It documents the repository at version \textbf{0.3.0} (git tag
+\texttt{v0.3.0}, commit \texttt{201e096}). All statements are derived
+from the source code and its regression suite, not from aspirational
+documentation.
+
+\subsection{Design principles}\label{design-principles}
+
+The entire codebase is organized around five principles. They are not
+guidelines; they are enforced by code and pinned by tests.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Explicit opt-in only.} Nothing is captured, packaged, or
+  shared without an explicit user command. The CLI performs no
+  background activity, no telemetry, and no automatic uploads.
+\item
+  \textbf{Local-first.} Every command except one (\texttt{publish-hf},
+  and only after two explicit confirmations) operates entirely on the
+  local filesystem and opens no network connection.
+\item
+  \textbf{Fail closed.} When the code cannot prove an operation is safe,
+  it refuses with a specific machine-readable issue code and a nonzero
+  exit status. Missing information is treated as unsafe, never as
+  permission.
+\item
+  \textbf{Drop, don't mask.} Redaction is an \emph{allowlist
+  projection}: a new record is built containing only fields proven safe.
+  Raw content is never copied-and-masked, because masking failures leak.
+\item
+  \textbf{No raw values in output.} Scanning, validation, and redaction
+  report \emph{issue codes, counts, line numbers, and hashes} --- never
+  the matched or offending values themselves.
+\end{enumerate}
+
+\subsection{Reading guide}\label{reading-guide}
+
+\begin{itemize}
+\tightlist
+\item
+  Sections 2--4 explain the system: pipeline, repository, data model.
+\item
+  Sections 5--6 are the reference: every command and every module.
+\item
+  Sections 7--9 answer the data-governance questions directly: what data
+  exists where and in what form, what can be shared with whom and how,
+  and what permissions exist and how they are granted, recorded, and
+  revoked.
+\item
+  Sections 10--12 cover the safety machinery: risk detection, redaction,
+  signing, and the complete fail-closed gate catalog.
+\item
+  Sections 13--15 cover verification, distribution, and known limits.
+\end{itemize}
+
+\section{System overview}\label{system-overview}
+
+\subsection{The pipeline}\label{the-pipeline}
+
+A donation moves through a fixed pipeline. Each arrow is an explicit CLI
+command; no stage runs implicitly.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ source log (user{-}owned file)}
+\NormalTok{   |  od4a import / import{-}openai{-}api / import{-}codex{-}hook / import{-}claude{-}code{-}hook}
+\NormalTok{   v}
+\NormalTok{ package: data/jsonl/events.jsonl          (canonical raw events, local review tier)}
+\NormalTok{   |  od4a scan / preview / report / validate{-}package / validate{-}events}
+\NormalTok{   v}
+\NormalTok{ risk{-}reviewed package                     (deterministic findings, no raw echo)}
+\NormalTok{   |  od4a redact \textless{}src\textgreater{} \textless{}out\textgreater{}}
+\NormalTok{   v}
+\NormalTok{ redacted package                          (allowlist projection, derived facts only)}
+\NormalTok{   |  od4a manifest / dataset{-}card / derive{-}tables}
+\NormalTok{   v}
+\NormalTok{ manifested package                        (checksummed inventory, local\_review tier)}
+\NormalTok{   |  manual, reviewed promotion edit of metadata/manifest.json}
+\NormalTok{   v}
+\NormalTok{ promoted package                          (public\_release / controlled\_research / …)}
+\NormalTok{   |  od4a consent{-}draft → od4a activate{-}consent}
+\NormalTok{   v}
+\NormalTok{ consented package                         (active receipt bound to manifest hash)}
+\NormalTok{   |  od4a keygen (once) → od4a sign}
+\NormalTok{   v}
+\NormalTok{ signed package                            (ed25519 signature over manifest + receipts + reports)}
+\NormalTok{   |  od4a hf{-}sample (local rehearsal) → od4a publish{-}hf {-}{-}repo … {-}{-}yes}
+\NormalTok{   v}
+\NormalTok{ public Hugging Face dataset               (the only exit from the machine)}
+\end{Highlighting}
+\end{Shaded}
+
+Two properties of this pipeline matter more than any single stage:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Every stage before the last is local.} The only command that
+  opens a network connection is \texttt{publish-hf}, and only after all
+  gates pass, a token is supplied via environment variable, and
+  \texttt{-\/-yes} is given.
+\item
+  \textbf{The gates re-derive everything.} The publish gates do not
+  trust the manifest, the receipts, or the signature individually; they
+  re-hash files, re-sweep directories, and re-verify cryptography at
+  publish time, so stale or tampered metadata cannot authorize a
+  release.
+\end{itemize}
+
+\subsection{One package per source}\label{one-package-per-source}
+
+A \emph{package} is a directory with a fixed layout (created by
+\texttt{od4a\ init}):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{od4a{-}package/}
+\NormalTok{  data/jsonl/events.jsonl     canonical append{-}only event log (one JSON object per line)}
+\NormalTok{  data/tables/                optional derived, raw{-}text{-}free analytics tables}
+\NormalTok{  metadata/manifest.json      checksummed inventory and release metadata}
+\NormalTok{  metadata/dataset{-}card.md    generated human{-}readable card (no raw text)}
+\NormalTok{  receipts/*.json             consent receipts (draft / active / withdrawn …)}
+\NormalTok{  reports/redaction{-}report.json}
+\NormalTok{  signatures/manifest.sig.json}
+\end{Highlighting}
+\end{Shaded}
+
+Each package holds exactly one imported source. Every importer refuses
+to overwrite an existing non-empty \texttt{events.jsonl}
+(\texttt{assertCanonicalJsonlWritable}), so merging sources requires
+deliberate, separate packages --- an anti-data-loss and
+provenance-clarity decision.
+
+\section{Repository layout and
+toolchain}\label{repository-layout-and-toolchain}
+
+\subsection{Directory map}\label{directory-map}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Path
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contents
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{bin/od4a.mjs} & CLI entry point: argument dispatch, help text,
+exit-code mapping. No business logic. \\
+\texttt{lib/} & The implementation, as ten dependency-free ES modules
+(detailed in §6). \\
+\texttt{schemas/} & Five JSON Schema (draft 2020-12) definitions:
+interaction event, consent receipt, redaction report, package manifest,
+package signature. \\
+\texttt{scripts/} & Seven repository check scripts run by
+\texttt{npm\ run\ validate} and CI (§13). \\
+\texttt{examples/} & Synthetic fixture packages (four release tiers),
+adapter fixtures, and redaction canaries. \textbf{No real donated
+data.} \\
+\texttt{docs/} & Architecture, CLI, privacy, consent, adapter, signing,
+package-spec, validation, roadmap, and policy-template documentation. \\
+\texttt{.github/workflows/ci.yml} & CI: syntax-checks every
+\texttt{.mjs} file, then runs the full validation suite. \\
+\end{longtable}
+}
+
+\subsection{Toolchain policy}\label{toolchain-policy}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Runtime:} Node.js \textgreater= 20 (\texttt{engines.node}), ES
+  modules only.
+\item
+  \textbf{Zero dependencies:} \texttt{package.json} has no dependency
+  sections, and \texttt{scripts/check-repo-policy.mjs} \emph{asserts}
+  they are absent or empty. Only \texttt{node:} built-ins are used
+  (\texttt{node:crypto} for all hashing and signing).
+\item
+  \textbf{No install step in CI:} the policy script rejects
+  \texttt{npm\ install}, \texttt{npm\ ci}, dependency caching, and
+  equivalents in the CI workflow. What you clone is exactly what runs.
+\end{itemize}
+
+\section{The canonical data model}\label{the-canonical-data-model}
+
+All five artifact kinds are JSON with a top-level
+\texttt{schema\_version} field, currently \texttt{"0.1.0"} everywhere
+(asserted repo-wide by \texttt{scripts/check-schema-versions.mjs}). All
+schemas set \texttt{additionalProperties:\ false} at the root: unknown
+fields are schema violations, not extensions.
+
+\subsection{\texorpdfstring{Interaction event
+(\texttt{schemas/interaction-event.schema.json})}{Interaction event (schemas/interaction-event.schema.json)}}\label{interaction-event-schemasinteraction-event.schema.json}
+
+One line of \texttt{data/jsonl/events.jsonl}. Required fields:
+\texttt{schema\_version}, \texttt{event\_id}, \texttt{event\_type},
+\texttt{event\_time}, \texttt{source}, \texttt{conversation\_id},
+\texttt{sequence}, \texttt{actor}, \texttt{consent}, \texttt{risk},
+\texttt{provenance}, \texttt{data}. Optional: \texttt{observed\_time},
+\texttt{trace}, \texttt{turn\_id}, \texttt{redactions},
+\texttt{extensions}.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Block
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Content
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Notes
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{event\_id} & unique ID & adapters derive it from a hash of line
+number, sequence, raw-line hash, hook name, and normalized data --- so
+duplicate source lines still yield unique IDs. \\
+\texttt{event\_type} & registry value & only
+\texttt{org.opendata4all.message.created} and
+\texttt{org.opendata4all.tool.invoked} exist
+(\texttt{lib/events.mjs}). \\
+\texttt{event\_time} & strict ISO timestamp & \textbf{never fabricated};
+see §6.1. \\
+\texttt{source} & harness, adapter name/version, capture method &
+capture methods are an enum (\texttt{documented\_hook},
+\texttt{manual\_import}, \ldots) --- ``scraped'' is not a value. \\
+\texttt{actor} & \texttt{type} + \texttt{role} & \texttt{user},
+\texttt{assistant}, \texttt{tool}, \texttt{system}, \texttt{reviewer},
+\texttt{adapter}. Harness notifications map to \texttt{system}, never
+\texttt{user}. \\
+\texttt{consent} & \texttt{status}, \texttt{scope{[}{]}},
+\texttt{receipt\_id} & per-event consent state; \texttt{granted} events
+must reference a package receipt (asserted for examples). \\
+\texttt{risk} & \texttt{severity}, \texttt{labels{[}{]}}, \texttt{score}
+& severities \texttt{none}--\texttt{blocked}; labels come from the
+detector registry (§10). \\
+\texttt{provenance} & \texttt{raw\_source\_hash},
+\texttt{normalization\_run\_id}, \texttt{trust\_level} & every adapter
+event carries a \texttt{sha256:} hash of its exact source line. \\
+\texttt{data} & \texttt{kind}, \texttt{parts{[}{]}}, optional
+\texttt{command}, \texttt{content\_release\_level}, \ldots{} & the
+payload. \texttt{content\_release\_level} is one of
+\{\texttt{raw\_local\_review}, \texttt{redacted\_text},
+\texttt{public\_safe\_redacted},
+\texttt{controlled\_research\_summary}\}. \\
+\end{longtable}
+}
+
+Two validators enforce this envelope, deliberately hand-rolled so the
+toolkit stays dependency-free: \texttt{lib/event-validation.mjs}
+(command \texttt{od4a\ validate-events}, mirrors the schema for raw and
+projected events) and the stricter projection verifier inside
+\texttt{lib/redact.mjs} (§10.2).
+
+\subsection{\texorpdfstring{Consent receipt
+(\texttt{schemas/consent-receipt.schema.json})}{Consent receipt (schemas/consent-receipt.schema.json)}}\label{consent-receipt-schemasconsent-receipt.schema.json}
+
+The machine-readable record of a donor's decision. Key fields:
+
+\begin{itemize}
+\tightlist
+\item
+  Identity/administrative: \texttt{receipt\_id}, \texttt{created\_at},
+  \texttt{notice\_version}, \texttt{controller} (name + contact).
+\item
+  Scope: \texttt{source\_scope} (sources, adapters with name+version,
+  project scope, \texttt{time\_scope} with mode \texttt{one\_time} /
+  \texttt{fixed\_range} / \texttt{rolling\_with\_expiry}),
+  \texttt{data\_classes}, \texttt{purposes},
+  \texttt{recipient\_classes}, \texttt{release\_tier},
+  \texttt{redaction\_policy\_version}, \texttt{retention} (class +
+  expiry).
+\item
+  Binding: \texttt{package\_manifest\_hash} --- the sha256 of the
+  \textbf{exact bytes} of \texttt{metadata/manifest.json}. Required for
+  every non-draft status; \texttt{one\_time} scope requires it even as a
+  draft field.
+\item
+  Lifecycle: \texttt{status} is one of \{\texttt{draft},
+  \texttt{active}, \texttt{withdrawn}, \texttt{deleted},
+  \texttt{expired}, \texttt{superseded}\}; \texttt{withdrawal} (method
+  plus, for active receipts, a mandatory actionable \texttt{url} and/or
+  \texttt{email}); terminal statuses require a structured
+  \texttt{tombstone} (created\_at, previous\_status, reason\_class) and
+  no free-text reason --- so withdrawal records cannot leak sensitive
+  explanations.
+\end{itemize}
+
+\subsection{\texorpdfstring{Redaction report
+(\texttt{schemas/redaction-report.schema.json})}{Redaction report (schemas/redaction-report.schema.json)}}\label{redaction-report-schemasredaction-report.schema.json}
+
+Produced by \texttt{od4a\ report} (scan summary) and
+\texttt{od4a\ redact} (projection summary). Contains
+\texttt{input\_hash}/\texttt{output\_hash} (sha256 of the event files),
+a \texttt{summary} (risk score, blocked/redacted/suppressed counts,
+\texttt{review\_required}), grouped \texttt{findings} (class, action,
+count --- no values), optional \texttt{suppressions}, and a
+\texttt{decision} that is one of \{\texttt{publishable},
+\texttt{review\_required}, \texttt{controlled\_only},
+\texttt{blocked}\}.
+
+\subsection{\texorpdfstring{Package manifest
+(\texttt{schemas/package-manifest.schema.json})}{Package manifest (schemas/package-manifest.schema.json)}}\label{package-manifest-schemaspackage-manifest.schema.json}
+
+The inventory and release contract, written by \texttt{od4a\ manifest}:
+\texttt{package\_id}, \texttt{version}, \texttt{release\_tier},
+\texttt{publisher}, \texttt{license}, \texttt{source\_adapters} (derived
+from the events), \texttt{files{[}{]}} (path, media type,
+\textbf{sha256, byte count, row count}, \texttt{contains\_raw\_data}
+flag), \texttt{consent\_receipts{[}{]}} and
+\texttt{redaction\_reports{[}{]}} (paths), and a \texttt{validation}
+block. The schema requires that distributable tiers reject raw-data
+files and require consent receipts and redaction reports. \textbf{The
+CLI always writes \texttt{release\_tier:\ "local\_review"} with
+placeholder publisher fields} --- promotion to a distributable tier is a
+deliberate manual edit (§9.3).
+
+\subsection{\texorpdfstring{Package signature
+(\texttt{schemas/package-signature.schema.json})}{Package signature (schemas/package-signature.schema.json)}}\label{package-signature-schemaspackage-signature.schema.json}
+
+An ed25519 signature envelope (§11): \texttt{algorithm} pinned to
+\texttt{ed25519}, embedded SPKI \texttt{public\_key} PEM, base64
+\texttt{signature}, and a signed \texttt{payload} carrying \texttt{kind}
+(domain separator \texttt{od4a-package-signature}),
+\texttt{manifest\_sha256}, per-file sha256 entries for \textbf{every
+consent receipt and redaction report the manifest lists},
+\texttt{signed\_at}, and a human-readable \texttt{consent\_affirmation}
+sentence.
+
+\section{Command-line interface}\label{command-line-interface}
+
+\texttt{bin/od4a.mjs} is a thin dispatcher: it parses
+\texttt{process.argv}, calls one \texttt{lib/} function, and maps the
+library's \texttt{CliExit} exceptions to stderr messages and exit codes.
+Commands, grouped by lifecycle stage:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Commands
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Scaffold & \texttt{init} \\
+Import & \texttt{import}, \texttt{import-openai-api},
+\texttt{import-codex-hook}, \texttt{import-claude-code-hook},
+\texttt{export} \\
+Risk review & \texttt{scan}, \texttt{preview}, \texttt{report},
+\texttt{validate-package}, \texttt{validate-events} \\
+Redact &
+\texttt{redact\ \textless{}src\textgreater{}\ \textless{}out\textgreater{}} \\
+Package metadata & \texttt{manifest}, \texttt{dataset-card},
+\texttt{derive-tables}, \texttt{inspect} \\
+Consent & \texttt{consent-draft}, \texttt{validate-consent},
+\texttt{activate-consent}, \texttt{withdraw-consent} \\
+Signing & \texttt{keygen}, \texttt{sign}, \texttt{verify-signature} \\
+Publish & \texttt{hf-sample}, \texttt{publish-hf} \\
+Repository checks & \texttt{validate}, \texttt{validate-schemas},
+\texttt{validate-versions}, \texttt{validate-examples},
+\texttt{validate-secrets}, \texttt{validate-policy},
+\texttt{validate-templates} \\
+\end{longtable}
+}
+
+\subsection{Exit codes}\label{exit-codes}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Code
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{0} & Success. \\
+\texttt{1} & Usage errors, unreadable/invalid inputs, and all
+fail-closed refusals (overwrite protection, gate failures,
+consent/signature failures). \\
+\texttt{2} & \texttt{scan} / \texttt{validate-package}: unresolved
+\textbf{high}-severity findings block export. \\
+\texttt{3} & \texttt{redact}: one or more records were suppressed as
+unverifiable; inspect the redaction report. \\
+\end{longtable}
+}
+
+The repository-check commands (\texttt{validate*}) run the
+\texttt{scripts/} suite from the CLI's installation root. In an npm
+installation those scripts are not shipped; the CLI detects this and
+prints a clear ``clone the repository'' message instead of a
+module-resolution error.
+
+\section{Module-by-module implementation
+guide}\label{module-by-module-implementation-guide}
+
+The library is ten ES modules. Import direction is strictly downward
+(\texttt{bin} → feature modules → \texttt{util}/\texttt{events}); there
+are no cycles.
+
+\subsection{\texorpdfstring{\texttt{lib/util.mjs} --- primitives
+everything relies
+on}{lib/util.mjs --- primitives everything relies on}}\label{libutil.mjs-primitives-everything-relies-on}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{CliExit}} --- the only sanctioned failure channel.
+  Library code never calls \texttt{process.exit()}; it throws
+  \texttt{CliExit(exitCode,\ messages{[}{]})}, and the dispatcher prints
+  and exits. This keeps failure behavior testable.
+\item
+  \textbf{Hashing} --- \texttt{sha256Hex()} returns
+  \texttt{sha256:\textless{}64\ hex\textgreater{}}; used for file
+  hashes, event provenance, salted ID projection, and key fingerprints.
+\item
+  \textbf{Strict timestamps} --- \texttt{isStrictIsoTimestamp()} accepts
+  only \texttt{YYYY-MM-DDTHH:MM:SS(.fff)?(Z\textbar{}±HH:MM)} with
+  \textbf{uppercase T/Z, an explicit timezone, and real calendar
+  components} (it rejects \texttt{2026-02-30}, which JavaScript's
+  \texttt{Date.parse} would silently roll into March). It is shared by
+  the event validator, the redaction verifier, and timestamp
+  normalization, so all three agree byte-for-byte.
+  \texttt{normalizeTimestamp()} additionally accepts numeric epochs, but
+  \textbf{only inside the non-overlapping 2000--2100 windows} for
+  seconds and milliseconds respectively; any other number is ambiguous
+  and returns \texttt{null} (which the adapters turn into a fail-closed
+  import error). od4a never guesses a time and never stamps the wall
+  clock.
+\item
+  \textbf{Path safety} --- \texttt{resolvePackageFile()} rejects
+  absolute paths, \texttt{..} escapes, and NUL bytes for every
+  manifest-referenced path, so a malicious or corrupted manifest cannot
+  read or copy files outside the package. \texttt{isSameOrNestedPath()}
+  backs the nesting refusals (redact output inside source, signing keys
+  inside packages).
+\end{itemize}
+
+\subsection{\texorpdfstring{\texttt{lib/events.mjs} --- the
+vocabulary}{lib/events.mjs --- the vocabulary}}\label{libevents.mjs-the-vocabulary}
+
+A leaf module of frozen registries: the two event types and the allowed
+enum values for harnesses, adapter names, capture methods, actor types
+and roles, consent statuses and scopes, risk severities, trust levels,
+redaction actions, part types, and the eight allowlisted public tool
+names. The redaction verifier accepts \textbf{only} these vocabularies;
+free-form envelope strings do not survive projection.
+
+\subsection{\texorpdfstring{\texttt{lib/adapters.mjs} ---
+importers}{lib/adapters.mjs --- importers}}\label{libadapters.mjs-importers}
+
+Four importers normalize user-owned log files into canonical events.
+Shared guarantees: refusal to overwrite existing canonical JSONL;
+per-line \texttt{raw\_source\_hash} provenance; fail-closed timestamps
+(``\texttt{od4a} does not fabricate event times'' --- a record without a
+parseable timestamp fails the import with its line number); and strict
+field allowlists.
+
+\begin{itemize}
+\item
+  \textbf{\texttt{import}} --- plain JSONL copy with per-line JSON
+  validation.
+\item
+  \textbf{\texttt{import-openai-api}} --- application-side OpenAI API
+  logs. Normalizes \texttt{messages{[}{]}}, \texttt{input},
+  \texttt{prompt}, \texttt{output}, \texttt{output\_text} into message
+  events. Reads no credentials, calls no OpenAI service.
+\item
+  \textbf{\texttt{import-codex-hook} / \texttt{import-claude-code-hook}}
+  --- one shared implementation parameterized by descriptor. Supported
+  inputs are the \emph{documented} hook payload shapes:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Prompt/message records (\texttt{prompt}, \texttt{input},
+    \texttt{message}, \texttt{response}, \texttt{output}) become message
+    events.
+  \item
+    Tool records become tool events carrying \textbf{only}: tool name,
+    the scoped command string (\texttt{tool\_input.command} for Claude
+    Code's Bash), optional \texttt{decision} and \texttt{exit\_code}.
+  \item
+    Codex's real \texttt{notify} interface (\texttt{agent-turn-complete}
+    payloads with kebab-case \texttt{thread-id}, \texttt{turn-id},
+    \texttt{input-messages}, \texttt{last-assistant-message}, verified
+    against the Codex source) maps to one message event per carried
+    message.
+  \item
+    Harness \texttt{Notification} records import as
+    \textbf{system}-actor events --- the text is harness UI copy, not
+    donor speech.
+  \item
+    Records with no importable content (e.g.~a \texttt{Stop} payload)
+    fail the entire import with the line number, rather than being
+    skipped silently.
+  \end{itemize}
+
+  \textbf{Dropped by the allowlist, with regression tests asserting they
+  never appear in output:} environment variables, working directories
+  (\texttt{cwd}), transcript paths, client identifiers,
+  \texttt{prompt\_id}, tool arguments other than the command string
+  (file paths, \texttt{old\_string} / \texttt{new\_string} edit
+  contents), and the entire \texttt{tool\_response}.
+
+  Raw hook payloads carry no timestamp; the user's logging wrapper must
+  add one, or the import fails closed.
+\end{itemize}
+
+\subsection{\texorpdfstring{\texttt{lib/scan.mjs} --- deterministic risk
+detection}{lib/scan.mjs --- deterministic risk detection}}\label{libscan.mjs-deterministic-risk-detection}
+
+\texttt{analyzePackage()} walks every string value in every event
+(recursively via \texttt{collectStringValues}) against the detector
+registry (§10.1). Findings are deduplicated per (label, line) and
+reported as \emph{label, severity, line number} --- never the matched
+text. \texttt{scan} exits \texttt{2} if any high-severity finding
+exists; \texttt{report} writes a grouped redaction report with decision
+\texttt{blocked} / \texttt{review\_required} / \texttt{publishable};
+\texttt{preview} summarizes the same analysis; \texttt{validate-package}
+is the fail-closed variant used as a local gate.
+
+\subsection{\texorpdfstring{\texttt{lib/redact.mjs} --- the allowlist
+projector}{lib/redact.mjs --- the allowlist projector}}\label{libredact.mjs-the-allowlist-projector}
+
+\texttt{od4a\ redact\ \textless{}src\textgreater{}\ \textless{}out\textgreater{}}
+builds a \textbf{new} package; it never mutates the source. Refusals
+first: the output directory must be empty or missing, and must not be
+inside the source package. Then for every source event:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Project} (\texttt{projectEventEnvelope}): copy only
+  allowlisted envelope fields. Direct IDs (\texttt{event\_id},
+  \texttt{conversation\_id}, \texttt{turn\_id},
+  \texttt{actor.pseudonymous\_id}, \texttt{consent.receipt\_id}) are
+  replaced by \textbf{per-run salted hashes} (32 random bytes via
+  \texttt{randomBytes}; the salt is never written to the output, so
+  hashes cannot be linked across runs or brute-forced back to short
+  IDs). \texttt{data} is rebuilt from \textbf{derived facts only}: part
+  counts, per-part character/word counts, \texttt{has\_text} booleans,
+  allowlisted tool names, and a \texttt{command\_present} boolean. Raw
+  text, \texttt{extensions}, unknown keys, input
+  \texttt{redactions{[}{]}} annotations, harness/adapter versions, and
+  consent policy versions are dropped.
+\item
+  \textbf{Verify} (\texttt{verifyProjectedRecord}): an independent
+  checker must accept the projected record before it is marked
+  \texttt{content\_release\_level:\ "public\_safe\_redacted"} and
+  \texttt{raw\_data\_capable:\ false}. The verifier enforces: exact key
+  allowlists at every level; hashed-ID shape for all IDs; strict
+  timestamps; enum membership for every envelope string; a 120-char
+  safe-token pattern for free strings; \textbf{Unicode canonicalization}
+  (NFKC, zero-width and direction-control stripping, Greek/Cyrillic
+  confusable folding) so homoglyph text cannot smuggle content past the
+  detectors; re-running \textbf{all risk detectors} on every string in
+  both raw and normalized form; rejection of hex/base64-looking payloads
+  \textgreater= 32 chars; and bounded numerics (e.g.~\texttt{sequence}
+  \textless= 1,000,000 so numbers cannot become a covert channel).
+\item
+  \textbf{Suppress on doubt}: any record failing verification is dropped
+  and itemized in the redaction report (salted-hash event ID + reason +
+  issue vector); the command exits \texttt{3}. Suppression is lossy by
+  design --- the alternative is leaking.
+\end{enumerate}
+
+The output package's redaction report records input/output hashes, the
+suppression list, and decision \texttt{publishable} only when at least
+one record survived and none were blocked.
+
+\subsection{\texorpdfstring{\texttt{lib/package.mjs} --- manifests,
+cards,
+tables}{lib/package.mjs --- manifests, cards, tables}}\label{libpackage.mjs-manifests-cards-tables}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{buildPackageManifest()} re-reads the canonical JSONL,
+  re-hashes it, counts rows, infers \texttt{source\_adapters} from event
+  metadata, sweeps \texttt{receipts/} and \texttt{reports/} for
+  top-level \texttt{.json} listings, embeds the scan verdict, and marks
+  \texttt{contains\_raw\_data} from per-event declarations (a file is
+  only ``not raw'' if \textbf{every} event declares
+  \texttt{raw\_data\_capable:\ false} +
+  \texttt{public\_safe\_redacted}). Always writes \texttt{local\_review}
+  tier with TODO publisher placeholders.
+\item
+  \texttt{writeDatasetCard()} renders a Markdown card from the manifest
+  --- metadata, checksums, adapter and consent/report listings --- with
+  a release-status line that is explicit about \emph{not} being
+  publication approval. No raw event text can reach the card (it reads
+  only the manifest).
+\item
+  \texttt{writeDerivedTables()} emits an analytics-friendly JSONL table
+  plus a column schema, from envelope metadata and text statistics only
+  (\texttt{raw\_data\_included:\ false}; the command text itself is
+  reduced to \texttt{has\_tool\_command}). Refuses to overwrite the
+  canonical JSONL.
+\item
+  \texttt{readPackageManifest()} returns the parsed manifest \textbf{and
+  the sha256 of its exact bytes} --- the \texttt{manifestHash} that
+  consent receipts and signatures bind to.
+\end{itemize}
+
+\subsection{\texorpdfstring{\texttt{lib/consent.mjs} --- the consent
+lifecycle}{lib/consent.mjs --- the consent lifecycle}}\label{libconsent.mjs-the-consent-lifecycle}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{consent-draft} writes a receipt template pre-filled from the
+  manifest (adapters, tier-appropriate recipient classes, current
+  \texttt{manifestHash}) with \texttt{status:\ "draft"} and TODO
+  controller/withdrawal fields. A draft is \emph{not} consent.
+\item
+  \texttt{activate-consent} is the affirmative act (§9.2): draft →
+  active, in place, re-bound to the current manifest bytes, with a
+  mandatory actionable withdrawal path.
+\item
+  \texttt{validate-consent} re-checks any receipt against the schema
+  rules and, given a package, against its exact manifest hash.
+\item
+  \texttt{withdraw-consent} writes a \texttt{withdrawn} receipt with a
+  structured tombstone. It refuses to write the record outside the
+  source receipt's \texttt{receipts/} directory (realpath-aware),
+  because the publish gates only sweep \texttt{receipts/} --- a
+  withdrawal the gates cannot see would be a silent no-op.
+\item
+  \texttt{consentReceiptDirectoryIssues()} is the gate-side sweep: it
+  walks \texttt{receipts/} \textbf{recursively}, treats every regular
+  file except \texttt{.gitkeep} as a receipt regardless of name or
+  extension, flags symlinks and special entries, and blocks on: any
+  terminal/tombstoned receipt at any depth, any unreadable or
+  unparseable file, and any non-draft receipt the manifest does not
+  list. A stale manifest therefore cannot hide a withdrawal.
+\end{itemize}
+
+\subsection{\texorpdfstring{\texttt{lib/sign.mjs} --- signing and
+verification}{lib/sign.mjs --- signing and verification}}\label{libsign.mjs-signing-and-verification}
+
+Detailed in §11. ed25519 via \texttt{node:crypto}; keygen/sign/verify
+commands; the fail-closed signature sweep used by the publish gates.
+
+\subsection{\texorpdfstring{\texttt{lib/hf.mjs} --- the only door to the
+network}{lib/hf.mjs --- the only door to the network}}\label{libhf.mjs-the-only-door-to-the-network}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{writeHfSample()} --- a \textbf{local} rehearsal: runs the full
+  public-release gate (§12), then materializes the exact
+  would-be-published file set into an empty local directory with a
+  generated Hugging Face \texttt{README.md} dataset card. No network.
+\item
+  \texttt{publishHf()} --- the real thing; see §8.2 for the exact
+  mechanics.
+\end{itemize}
+
+\subsection{\texorpdfstring{\texttt{lib/event-validation.mjs} ---
+envelope
+validation}{lib/event-validation.mjs --- envelope validation}}\label{libevent-validation.mjs-envelope-validation}
+
+\texttt{od4a\ validate-events} validates every canonical event against a
+hand-rolled mirror of the interaction-event schema (both raw
+local-review events and redacted projections), plus
+duplicate-\texttt{event\_id} detection. Output is limited to record
+numbers, key paths, and issue codes --- donated values are never echoed.
+
+\section{Data inventory: what exists, where, in what
+form}\label{data-inventory-what-exists-where-in-what-form}
+
+This section catalogs every artifact the toolkit creates and its
+sensitivity. ``Raw'' means verbatim donor content.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Artifact
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Contains raw donor content?
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Details
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Source logs (user-supplied) & \textbf{Yes} & Pre-existing user files;
+od4a only reads them. \\
+\texttt{data/jsonl/events.jsonl} (imported package) & \textbf{Yes} &
+Prompts, assistant text, scoped tool commands --- in plaintext,
+\texttt{content\_release\_level:\ "raw\_local\_review"}. Adapter
+allowlists have already dropped env vars, cwd, transcript paths, tool
+arguments/responses. \textbf{Stored unencrypted on local disk} (§15). \\
+\texttt{events.jsonl} (redacted package) & \textbf{No} & Derived facts
+only: hashed IDs, enums, counts, booleans. Verified record-by-record;
+unverifiable records suppressed. \\
+\texttt{data/tables/*} & \textbf{No} & Envelope metadata + text
+statistics; \texttt{raw\_data\_included:\ false}. \\
+\texttt{metadata/manifest.json} & \textbf{No} & Paths, hashes, counts,
+tier, publisher/license metadata. \\
+\texttt{metadata/dataset-card.md} & \textbf{No} & Rendered from the
+manifest only. \\
+\texttt{receipts/*.json} & No donor \emph{content}; contains
+\textbf{controller/steward name and contact} and, if the donor chooses,
+a withdrawal email --- deliberate, visible administrative PII.
+Tombstones use enum reason classes, never free text. & \\
+\texttt{reports/redaction-report.json} & \textbf{No} & Hashes, counts,
+issue codes, decisions. \\
+\texttt{signatures/manifest.sig.json} & \textbf{No} & Public key,
+hashes, timestamps, affirmation sentence. \\
+CLI stdout/stderr & \textbf{No matched values} &
+Scan/preview/validate/redact print labels, counts, line numbers, issue
+codes, hashes; regression tests assert canary values never appear in any
+output. \\
+Signing private key & n/a (secret material) & PEM, mode 600, refused
+inside packages; never written into any package or output. \\
+HF token & n/a (secret material) & Read from environment only; never
+persisted; git credential helper disabled during publish. \\
+\end{longtable}
+}
+
+\section{Data sharing: what leaves the machine, how, with
+whom}\label{data-sharing-what-leaves-the-machine-how-with-whom}
+
+\subsection{Network surface:
+exhaustive}\label{network-surface-exhaustive}
+
+The following is the \textbf{complete} list of network operations in the
+codebase. Every other command --- including \texttt{hf-sample} and
+\texttt{publish-hf\ -\/-dry-run} --- performs zero network I/O.
+
+\texttt{od4a\ publish-hf\ \textless{}pkg\textgreater{}\ -\/-repo\ \textless{}namespace/dataset\textgreater{}\ -\/-yes}
+(and only it), in order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \texttt{POST\ https://huggingface.co/api/repos/create} --- create (or
+  409 on existing) the \textbf{public} dataset repo. Preceded by
+  \texttt{GET\ https://huggingface.co/api/whoami-v2} to decide whether
+  the namespace is the user or an organization.
+\item
+  \texttt{GET\ https://huggingface.co/api/datasets/\textless{}repo\textgreater{}}
+  --- verify the repo is fully public; the publish \textbf{refuses}
+  private or gated repos (``publish-hf only supports public Hugging Face
+  dataset uploads''; \texttt{-\/-private} is a hard error).
+\item
+  \texttt{git\ clone} / \texttt{git\ add} / \texttt{git\ commit} /
+  \texttt{git\ push} against
+  \texttt{https://huggingface.co/datasets/\textless{}repo\textgreater{}}
+  in a temporary directory, authenticated via a generated
+  \texttt{GIT\_ASKPASS} script that feeds the token;
+  \texttt{credential.helper} is explicitly disabled so the token is
+  never stored, and \texttt{GIT\_TERMINAL\_PROMPT=0} prevents
+  interactive credential capture. Before writing anything,
+  \texttt{assertNoUnexpectedHfFiles} lists the remote's tracked files
+  and \textbf{refuses to publish into a repo containing anything outside
+  the expected OD4A set} --- publishing cannot silently coexist with (or
+  leak alongside) unrelated content.
+\item
+  The commit is authored as
+  \texttt{opendata4all\ publisher\ \textless{}opendata4all@example.invalid\textgreater{}}
+  --- no local git identity leaks.
+\end{enumerate}
+
+All HTTP calls carry only the
+\texttt{Authorization:\ Bearer\ \textless{}token\textgreater{}} header
+and documented API bodies; nothing about the local machine is
+transmitted.
+
+\subsection{What exactly is uploaded}\label{what-exactly-is-uploaded}
+
+The uploaded file set is computed, not configured --- the union of:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{metadata/manifest.json}
+\item
+  every \texttt{manifest.files{[}{]}.path} (in practice
+  \texttt{data/jsonl/events.jsonl} of a \textbf{redacted} package ---
+  the gates make a raw file unpublishable),
+\item
+  every listed consent receipt and redaction report,
+\item
+  every signature file in \texttt{signatures/},
+\item
+  a generated \texttt{README.md} dataset card (front-matter
+  license/tags/size and metadata tables; no raw text).
+\end{itemize}
+
+Every path passes \texttt{resolvePackageFile} (no traversal), and
+\texttt{hf-sample} materializes byte-identical copies locally first so
+the user can inspect the \emph{exact} publication set before any upload.
+
+\subsection{With whom, under what
+terms}\label{with-whom-under-what-terms}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Recipient:} the general public --- a public Hugging Face
+  dataset is world-readable. This is the only sharing mechanism the code
+  implements.
+\item
+  \textbf{License:} whatever \texttt{manifest.license.id} declares (the
+  example packages use CDLA-Permissive-2.0); it is propagated into the
+  HF card. \texttt{NOASSERTION} maps to HF's \texttt{other}.
+\item
+  \textbf{Controlled tiers are not uploadable.}
+  \texttt{controlled\_research} and \texttt{reproducibility\_snapshot}
+  packages \textbf{fail the publish gates} --- the CLI has no
+  controlled-sharing transport. Controlled access is a human governance
+  process documented by the checked-in policy templates
+  (\texttt{docs/controlled-access-policy-template.md},
+  \texttt{docs/data-use-agreement-template.md}: data-access committees,
+  named recipients, no-reidentification and no-redistribution clauses,
+  breach and deletion obligations).
+\item
+  \textbf{Published copies may not be recallable.} Withdrawal stops
+  future publishing from the package (the receipts sweep) but the
+  consent model documentation is explicit that already-distributed
+  public copies may persist; notifying recipients remains a manual
+  obligation.
+\end{itemize}
+
+\subsection{What can never be shared through the
+tooling}\label{what-can-never-be-shared-through-the-tooling}
+
+\begin{itemize}
+\tightlist
+\item
+  Raw-tier packages (\texttt{contains\_raw\_data} != false on any file
+  blocks publishing, as does \texttt{release\_tier} !=
+  \texttt{public\_release}).
+\item
+  Anything without an active, manifest-hash-bound consent receipt, a
+  publishable redaction report, and a valid signature.
+\item
+  Signing private keys and HF tokens (never enter packages; keygen and
+  sign refuse package-resident keys; the secret scan and detector suite
+  provide defense in depth).
+\item
+  Unlisted files: the upload set is an allowlist; stray files in the
+  package are simply not part of it, and stray files in the
+  \emph{remote} repo abort the publish.
+\end{itemize}
+
+\section{Permissions: what is granted, by whom, how it is recorded and
+revoked}\label{permissions-what-is-granted-by-whom-how-it-is-recorded-and-revoked}
+
+Three distinct permission systems interlock:
+
+\subsection{Machine-level permissions (user →
+tool)}\label{machine-level-permissions-user-tool}
+
+The CLI holds no standing permissions. Each capability is granted
+per-invocation and expires with the process:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Capability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+How granted
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Scope
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Read a source log & positional path argument & that file, read-only \\
+Write a package & positional directory argument & refuses non-empty
+targets on \texttt{init}/\texttt{redact}/\texttt{hf-sample}; refuses
+overwriting canonical events \\
+Publish & \texttt{-\/-repo} \textbf{and} \texttt{-\/-yes} \textbf{and}
+\texttt{HF\_TOKEN}/\texttt{HUGGINGFACE\_TOKEN} in the environment & one
+repo, one branch, one command. \texttt{-\/-dry-run} and missing
+\texttt{-\/-yes} stop before any upload; a missing token stops before
+any credentialed call \\
+Sign & \texttt{-\/-key\ \textless{}path\textgreater{}} to a private key
+outside the package & one signature file \\
+\end{longtable}
+}
+
+\subsection{Donor consent (donor →
+publisher/steward)}\label{donor-consent-donor-publishersteward}
+
+Consent is a recorded artifact with a full lifecycle, not a checkbox:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Draft} (\texttt{consent-draft}): machine-generated proposal
+  bound to the current manifest hash; explicitly not consent.
+\item
+  \textbf{Activation} (\texttt{activate-consent}): the affirmative act.
+  Requirements enforced in code: the receipt must currently be a draft
+  (no silent re-activation); its \texttt{release\_tier} must match the
+  manifest (scope cannot drift during activation --- a mismatch demands
+  a regenerated draft); an actionable withdrawal path
+  (\texttt{-\/-withdrawal-url} / \texttt{-\/-withdrawal-email}) must be
+  provided; the result must pass full receipt validation; and
+  \texttt{package\_manifest\_hash} is re-bound to the exact current
+  manifest bytes, so the donor affirms a \emph{specific, inspectable}
+  package state. What is consented to is enumerated in the receipt: data
+  classes, purposes, recipient classes, release tier, retention, time
+  scope.
+\item
+  \textbf{Verification at every use:} the publish gates re-check that
+  each listed receipt is \texttt{active}, tier-matched, and hash-bound
+  to the manifest being published --- a receipt for last week's package
+  does not authorize today's.
+\item
+  \textbf{Withdrawal} (\texttt{withdraw-consent}): writes a tombstoned
+  \texttt{withdrawn} receipt that the recursive receipts sweep will find
+  at any depth and under any file name, permanently blocking
+  \texttt{hf-sample}/\texttt{publish-hf} for that package (even after
+  re-signing). The writer refuses output paths the sweep cannot see.
+  Validation is not legal advice: the docs are explicit that the tool
+  checks structure and binding, not legal validity.
+\end{enumerate}
+
+\subsection{Cryptographic affirmation (signer →
+verifiers)}\label{cryptographic-affirmation-signer-verifiers}
+
+The signature (§11) is the recorded permission-to-release evidence: by
+signing, the keyholder affirms the exact manifest, receipt, and report
+bytes. Any post-signing edit --- including a quiet change to a consent
+receipt's purposes --- invalidates it. Verifiers grant trust explicitly:
+by verifying against the embedded key (integrity only), a pinned PEM
+(\texttt{-\/-key}), or a pinned fingerprint allowlist
+(\texttt{-\/-trusted-keys}).
+
+\section{Risk detection and
+redaction}\label{risk-detection-and-redaction}
+
+\subsection{The detector registry}\label{the-detector-registry}
+
+\texttt{lib/scan.mjs} defines the deterministic detectors. High severity
+blocks export (\texttt{scan}/\texttt{validate-package} exit \texttt{2});
+medium severity demands review (\texttt{decision:\ review\_required})
+but does not block local work.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Severity
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Matches
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{secret.private\_key} & high & PEM
+\texttt{-\/-\/-\/-\/-BEGIN\ …\ PRIVATE\ KEY-\/-\/-\/-\/-} blocks \\
+\texttt{secret.openai\_api\_key} & high & \texttt{sk-} + 32+ token
+chars \\
+\texttt{secret.aws\_access\_key} & high & \texttt{AKIA}/\texttt{ASIA} +
+16 uppercase/digit \\
+\texttt{secret.github\_token} & high & \texttt{gh{[}pousr{]}\_}
+tokens \\
+\texttt{secret.github\_fine\_grained\_token} & high &
+\texttt{github\_pat\_…} \\
+\texttt{secret.jwt} & high & three dot-separated base64url segments
+starting \texttt{eyJ} \\
+\texttt{secret.slack\_token} & high & \texttt{xox{[}abopsr{]}-…} \\
+\texttt{secret.stripe\_key} & high & \texttt{sk\_}/\texttt{rk\_}
+live/test keys (publishable \texttt{pk\_} excluded) \\
+\texttt{secret.gcp\_api\_key} & high & \texttt{AIza} + 35 base64url
+chars \\
+\texttt{secret.azure\_storage\_key} & high & \texttt{AccountKey=} +
+\textgreater=60 base64 chars \\
+\texttt{secret.env\_assignment} & medium &
+\texttt{NAME\_TOKEN/SECRET/PASSWORD/API\_KEY\ =\ value} \\
+\texttt{personal.email} & medium & email addresses \\
+\texttt{personal.ip\_address} & medium & dotted-quad IPv4 \\
+\texttt{personal.phone\_number} & medium & separator-formatted or +CC
+phone numbers (deliberately conservative: bare digit runs, timestamps,
+hashes, versions do not match) \\
+\texttt{private.full\_url} & medium & http(s) URLs \\
+\texttt{private.local\_file\_path} & medium & \texttt{/Users/…},
+\texttt{/home/…}, \texttt{C:\textbackslash{}Users\textbackslash{}…} \\
+\end{longtable}
+}
+
+Every detector has a \textbf{synthetic canary fixture} in
+\texttt{examples/redaction-canaries/}, and the regression suite drives
+each canary through import → scan → preview → validate-package →
+manifest asserting the right label, the right exit code, and ---
+critically --- that the canary value itself never appears in any output.
+The same detector list is re-used by the redaction verifier (on
+normalized text, defeating homoglyphs) and, with exact-match allowlists
+for the canaries, by the repository's own secret scan.
+
+\subsection{Redaction guarantees and
+limits}\label{redaction-guarantees-and-limits}
+
+What \texttt{od4a\ redact} guarantees (enforced, per record, by the
+independent verifier): no raw text, no unknown keys, no free-form
+envelope strings, no detector hits (raw or Unicode-normalized), no
+encoded-payload-shaped strings, no linkable IDs (fresh salt per run),
+bounded numerics. What it does \textbf{not} claim: anonymity. The
+documentation requires that redacted data not be described as anonymous
+without a separate anonymization assessment, and the
+manifest/dataset-card wording preserves that framing.
+
+\section{Signing and trust}\label{signing-and-trust}
+
+\subsection{Mechanism}\label{mechanism}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{od4a\ keygen\ \textless{}path\textgreater{}} --- ed25519
+  keypair via \texttt{node:crypto} (\texttt{generateKeyPairSync});
+  PKCS\#8 private PEM written mode 600, SPKI public PEM at
+  \texttt{\textless{}path\textgreater{}.pub}. Refuses to overwrite key
+  files and refuses paths inside any package directory (walks ancestors
+  looking for package markers) --- keys must not live where they can be
+  exported or published.
+\item
+  \texttt{od4a\ sign\ \textless{}pkg\textgreater{}\ -\/-key\ \textless{}private.pem\textgreater{}}
+  --- builds the payload: manifest hash, \texttt{\{path,\ sha256\}} for
+  every listed consent receipt and redaction report,
+  \texttt{signed\_at}, and the consent-affirmation sentence; signs
+  \texttt{JSON.stringify(payload)} (byte-stable across parse/serialize
+  round trips); writes \texttt{signatures/manifest.sig.json} with the
+  embedded public key. Refuses private keys stored inside the package.
+  Re-signing after any covered change is the intended workflow.
+\item
+  \texttt{od4a\ verify-signature\ {[}pkg{]}\ {[}-\/-key\ pub.pem{]}\ {[}-\/-trusted-keys\ file{]}}
+  --- re-runs exactly the gate checks and prints signer fingerprint
+  (\texttt{sha256:} of the SPKI DER), signing time, and affirmation
+  counts.
+\end{itemize}
+
+\subsection{Why receipt bytes are
+signed}\label{why-receipt-bytes-are-signed}
+
+Receipts bind to the manifest hash, but the manifest lists receipt
+\emph{paths}, not receipt hashes. Signing only the manifest would leave
+receipt \emph{content} mutable after signing (scope widened, purposes
+changed) without invalidating anything. Including per-receipt hashes
+makes the signature \textbf{consent affirmation evidence}: it proves
+exactly which receipt contents the signer saw. The regression suite pins
+this with a live scenario: editing a receipt after signing fails the
+gates with \texttt{package\_signature\_receipt\_hash\_mismatch} even
+though the manifest is untouched.
+
+\subsection{Trust model --- what a signature does and does not
+prove}\label{trust-model-what-a-signature-does-and-does-not-prove}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Proves:} integrity (nothing in the signed set changed since
+  signing) and affirmation (the keyholder endorsed this exact release
+  evidence).
+\item
+  \textbf{Does not prove:} identity. Any keypair can sign. When identity
+  matters, verifiers pin the signer out-of-band: \texttt{-\/-key} (exact
+  PEM) or \texttt{-\/-trusted-keys} (a file of
+  \texttt{sha256:\textless{}hex\textgreater{}} fingerprints, one per
+  line, \texttt{\#} comments allowed; malformed or empty pin files fail
+  closed; untrusted signers yield
+  \texttt{package\_signature\_key\_not\_trusted}).
+\item
+  A hosted key registry is documented future work and is required before
+  any \emph{hosted} distribution of donated packages.
+\item
+  The signature is the \emph{last} gate, not a shortcut: redaction, risk
+  scanning, and consent checks run independently of it.
+\end{itemize}
+
+\section{The fail-closed gate
+catalog}\label{the-fail-closed-gate-catalog}
+
+\texttt{hf-sample} and \texttt{publish-hf} share one gate,
+\texttt{validateHfSamplePackage()}. Every issue below independently
+blocks with exit 1; all issues found are reported together as codes
+(never values).
+
+\textbf{Manifest and files:}
+\texttt{release\_tier\_must\_be\_public\_release},
+\texttt{manifest\_validation\_must\_be\_passed},
+\texttt{manifest\_files\_required},
+\texttt{hf\_jsonl\_data\_file\_required},
+\texttt{contains\_raw\_data\_false\_required:\textless{}path\textgreater{}},
+\texttt{file\_sha256\_mismatch:\textless{}path\textgreater{}},
+\texttt{file\_byte\_count\_mismatch:\textless{}path\textgreater{}},
+\texttt{file\_row\_count\_mismatch:\textless{}path\textgreater{}},
+\texttt{manifest\_file\_read\_failed:\textless{}path\textgreater{}},
+path-safety failures (\texttt{…\_path\_invalid},
+\texttt{…\_path\_outside\_package}).
+
+\textbf{Consent:} \texttt{consent\_receipts\_required},
+\texttt{consent\_receipt\_not\_active:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_release\_tier\_mismatch:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_manifest\_hash\_mismatch:\textless{}path\textgreater{}},
+plus the recursive sweep:
+\texttt{terminal\_consent\_receipt\_present:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_not\_in\_manifest:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_read\_failed:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_json\_invalid:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_object\_required:\textless{}path\textgreater{}},
+\texttt{consent\_receipt\_unexpected\_entry:\textless{}path\textgreater{}}
+(symlinks/special files).
+
+\textbf{Redaction reports:} \texttt{redaction\_reports\_required},
+\texttt{redaction\_report\_not\_publishable:\textless{}path\textgreater{}},
+\texttt{redaction\_report\_blocked\_findings:\textless{}path\textgreater{}},
+\texttt{redaction\_report\_review\_required:\textless{}path\textgreater{}},
+\texttt{redaction\_report\_suppressed\_records:\textless{}path\textgreater{}},
+\texttt{redaction\_report\_output\_hash\_mismatch:\textless{}path\textgreater{}}
+(the report must hash-match a listed file --- a report for different
+bytes proves nothing).
+
+\textbf{Signatures:} \texttt{package\_signature\_required},
+\texttt{package\_signature\_malformed:\textless{}path\textgreater{}},
+\texttt{package\_signature\_public\_key\_invalid:\textless{}path\textgreater{}},
+\texttt{package\_signature\_invalid:\textless{}path\textgreater{}},
+\texttt{package\_signature\_manifest\_hash\_mismatch:\textless{}path\textgreater{}},
+\texttt{package\_signature\_receipt\_set\_mismatch:\textless{}path\textgreater{}},
+\texttt{package\_signature\_receipt\_hash\_mismatch:\textless{}path\textgreater{}},
+\texttt{package\_signature\_report\_set\_mismatch:\textless{}path\textgreater{}},
+\texttt{package\_signature\_report\_hash\_mismatch:\textless{}path\textgreater{}},
+\texttt{package\_signature\_unexpected\_entry:\textless{}path\textgreater{}},
+and (verify-time pinning)
+\texttt{package\_signature\_key\_mismatch:\textless{}path\textgreater{}},
+\texttt{package\_signature\_key\_not\_trusted:\textless{}path\textgreater{}}.
+
+\textbf{Publish-specific:} refusal without \texttt{-\/-yes}; refusal
+without a token; refusal of non-public/gated repos; refusal of remote
+repos with unexpected tracked files; \texttt{-\/-private} is a hard
+error.
+
+Beyond the publish gate, the same fail-closed philosophy appears at
+every boundary: import overwrite protection; empty-directory
+requirements (\texttt{init}, \texttt{redact}, \texttt{hf-sample});
+nested-output refusal (\texttt{redact}); timestamp refusals (all
+adapters); withdrawal-location refusal (\texttt{withdraw-consent});
+key-location refusals (\texttt{keygen}, \texttt{sign});
+non-draft/tier-drift refusals (\texttt{activate-consent}); and the
+repository's own check scripts (§13), which fail the build rather than
+warn.
+
+\section{Validation, testing, and CI}\label{validation-testing-and-ci}
+
+\texttt{npm\ run\ validate} runs seven scripts; CI (GitHub Actions, Node
+20, no dependency install) syntax-checks every \texttt{.mjs} file and
+then runs the same suite. All seven must pass for a green build:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Script
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Asserts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{check-schemas.mjs} & The five schemas are draft 2020-12, closed
+objects, version-pinned, and carry the load-bearing constraints
+(e.g.~non-draft consent requires a withdrawal path; distributable
+manifests reject raw files; signature payload requires the hashes and
+affirmation). \\
+\texttt{check-schema-versions.mjs} & Every schema, example manifest,
+receipt, report, signature, and event row declares
+\texttt{schema\_version:\ "0.1.0"}. \\
+\texttt{check-examples.mjs} & The four example packages are internally
+consistent: file hashes/bytes/rows match, receipts are active and
+hash-bound, adapters agree across events/receipts/manifest, README
+safety wording present, and \textbf{public\_release examples carry a
+verifying signature} whose receipt/report hashes match. \\
+\texttt{check-repo-secrets.mjs} & No secret-shaped strings anywhere in
+the repository, with an exact-match allowlist for the synthetic canaries
+(each allowlist entry must also be observed, so dead entries fail). \\
+\texttt{check-repo-policy.mjs} & Zero dependencies; the publishable
+\texttt{package.json} invariants (exact \texttt{files} allowlist,
+\texttt{od4a} bin entry, Apache-2.0, repository field, no
+\texttt{private} flag); CI performs no installs or caching. \\
+\texttt{check-cli.mjs} & \textasciitilde2,600 lines of end-to-end
+regression: every command exercised through real subprocess runs in temp
+directories --- adapters (including real hook payload shapes), canaries,
+redaction goldens, consent lifecycle, signing and tamper scenarios,
+publish gates, and the fail-closed refusals. It also copies the whole
+repo to a temp dir, breaks a fixture, and asserts
+\texttt{od4a\ validate} propagates the failure. \\
+\texttt{check-policy-templates.mjs} & The controlled-access and data-use
+templates keep their required governance clauses. \\
+\end{longtable}
+}
+
+\texttt{od4a\ validate} runs the first six of these from the CLI (the
+CLI suite would recurse); it requires the git checkout and says so when
+run from an npm installation.
+
+\section{Distribution}\label{distribution}
+
+Two supported channels:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{npm} (\texttt{npm\ install\ -g\ opendata4all}, package
+  \texttt{opendata4all@0.3.0}): ships exactly \texttt{bin/},
+  \texttt{lib/}, \texttt{schemas/}, \texttt{docs/}, \texttt{NOTICE} (31
+  files, \textasciitilde64 kB) plus README/LICENSE. \textbf{Deliberately
+  excluded:} \texttt{examples/} --- the redaction canaries are
+  engineered to match real secret patterns and would trigger consumers'
+  security scanners inside \texttt{node\_modules} --- and
+  \texttt{scripts/} (repository checks that require the checkout). The
+  policy script pins this allowlist exactly.
+\item
+  \textbf{git checkout}
+  (\texttt{github.com/DermotOBrien-EC/opendata4all-toolkit}): everything,
+  including examples, canaries, check scripts, and CI. Required for
+  development and for running \texttt{od4a\ validate}.
+\end{itemize}
+
+The npm tarball was verified before release by installing it into a
+clean prefix and running the complete donor flow (keygen → consent-draft
+→ activate-consent → sign → verify-signature → hf-sample) with the
+installed binary.
+
+\section{Known limitations and future
+work}\label{known-limitations-and-future-work}
+
+Stated plainly, because a safety tool that hides its limits is unsafe:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{No encryption at rest.} Raw-tier \texttt{events.jsonl} is
+  plaintext on local disk. The planned architecture names local
+  encrypted staging; it is not implemented. Donors should treat raw
+  packages like any other sensitive local file (disk encryption, access
+  control).
+\item
+  \textbf{Signature identity.} Signatures prove integrity and
+  affirmation, not who signed; pinning is manual (\texttt{-\/-key} /
+  \texttt{-\/-trusted-keys}). A key registry is future work, required
+  before hosted distribution.
+\item
+  \textbf{Redacted is not anonymous.} The projection removes content and
+  direct identifiers, but structural metadata (timing, counts, event
+  shapes) may still be linkable in adversarial settings; an
+  anonymization assessment is out of scope.
+\item
+  \textbf{Withdrawal cannot recall public copies.} The gates stop future
+  publication; already-downloaded public datasets persist.
+\item
+  \textbf{Detectors are deterministic patterns.} They catch well-formed
+  secrets and common PII shapes; they do not attempt semantic PII
+  detection. The phone detector is deliberately conservative (misses
+  unformatted numbers) to avoid false positives.
+\item
+  \textbf{Notification text imports verbatim} (as \texttt{system}-actor
+  events). Harness UI copy can embed file paths; it is subject to the
+  same scan and redaction as everything else, but at the raw tier it is
+  present.
+\item
+  \textbf{No controlled-access transport.} Controlled tiers are
+  governance documents plus manual process; the CLI neither uploads nor
+  encrypts for them.
+\item
+  \textbf{Timestamp strictness trades convenience for provenance.} Logs
+  whose wrappers don't stamp times, or use ambiguous formats, fail to
+  import by design.
+\end{enumerate}
+
+\section{Appendix A --- command quick
+reference}\label{appendix-a-command-quick-reference}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{od4a init [package{-}dir]}
+\NormalTok{od4a import \textless{}source{-}jsonl\textgreater{} [package{-}dir]}
+\NormalTok{od4a import{-}openai{-}api \textless{}app{-}log{-}jsonl\textgreater{} [package{-}dir]}
+\NormalTok{od4a import{-}codex{-}hook \textless{}hook{-}jsonl\textgreater{} [package{-}dir]}
+\NormalTok{od4a import{-}claude{-}code{-}hook \textless{}hook{-}jsonl\textgreater{} [package{-}dir]}
+\NormalTok{od4a export [package{-}dir] [output{-}jsonl]}
+\NormalTok{od4a scan | preview | report | validate{-}package | validate{-}events [package{-}dir]}
+\NormalTok{od4a redact \textless{}source{-}package{-}dir\textgreater{} \textless{}output{-}package{-}dir\textgreater{}}
+\NormalTok{od4a manifest | dataset{-}card | derive{-}tables | inspect [package{-}dir]}
+\NormalTok{od4a consent{-}draft [package{-}dir] [output{-}json]}
+\NormalTok{od4a validate{-}consent \textless{}receipt{-}json\textgreater{} [package{-}dir]}
+\NormalTok{od4a activate{-}consent \textless{}receipt{-}json\textgreater{} [package{-}dir] {-}{-}withdrawal{-}url \textless{}url\textgreater{} | {-}{-}withdrawal{-}email \textless{}email\textgreater{}}
+\NormalTok{od4a withdraw{-}consent \textless{}receipt{-}json\textgreater{} [output{-}json]}
+\NormalTok{od4a keygen \textless{}private{-}key{-}path\textgreater{}}
+\NormalTok{od4a sign [package{-}dir] {-}{-}key \textless{}private{-}key{-}path\textgreater{}}
+\NormalTok{od4a verify{-}signature [package{-}dir] [{-}{-}key \textless{}public{-}key{-}path\textgreater{}] [{-}{-}trusted{-}keys \textless{}fingerprint{-}file\textgreater{}]}
+\NormalTok{od4a hf{-}sample [package{-}dir] [output{-}dir]}
+\NormalTok{od4a publish{-}hf [package{-}dir] {-}{-}repo \textless{}ns/dataset\textgreater{} [{-}{-}branch \textless{}name\textgreater{}] [{-}{-}dry{-}run] [{-}{-}yes]}
+\NormalTok{od4a validate | validate{-}schemas | validate{-}versions | validate{-}examples}
+\NormalTok{     | validate{-}secrets | validate{-}policy | validate{-}templates}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Appendix B --- glossary}\label{appendix-b-glossary}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Meaning
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Canonical events & The append-only \texttt{data/jsonl/events.jsonl} log,
+one interaction event per line. \\
+Release tier & \texttt{local\_review} (default; never publishable) →
+\texttt{public\_release} / \texttt{controlled\_research} /
+\texttt{reproducibility\_snapshot} (manual promotion). \\
+Manifest hash & sha256 of the exact bytes of
+\texttt{metadata/manifest.json}; the binding anchor for receipts and
+signatures. \\
+Allowlist projection & Rebuilding a record from provably-safe fields
+only, instead of masking unsafe ones. \\
+Suppression & Dropping (and itemizing) a record that could not be
+verified public-safe; exit code 3. \\
+Terminal receipt & A consent receipt with status
+withdrawn/deleted/expired/superseded or a tombstone; blocks publishing
+wherever it sits under \texttt{receipts/}. \\
+Canary & A synthetic fixture engineered to trigger a detector, proving
+the detector and the no-echo policy work. \\
+Fingerprint & \texttt{sha256:} hash of a public key's SPKI DER encoding;
+the unit of signer pinning. \\
+\end{longtable}
+}
+
+\end{document}

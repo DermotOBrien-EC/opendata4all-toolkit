@@ -1,0 +1,1 @@
+{"type":"agent-turn-complete","thread-id":"codex-thread-001","turn-id":"turn-001","cwd":"/Users/example/private/codex-repo","client":"codex-cli","input-messages":["Summarize the validation suite."],"last-assistant-message":"The suite runs seven repository checks locally.","timestamp":"2026-06-30T11:00:00.000Z"}

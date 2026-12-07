@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1.0",
+  "algorithm": "ed25519",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAGnaFNkXtUIpYepAgFiJ4ZajQfZ/TzQrUIIwNRpy1N70=\n-----END PUBLIC KEY-----\n",
+  "payload": {
+    "kind": "od4a-package-signature",
+    "package_id": "od4a-example-public-safe-conversation",
+    "manifest_path": "metadata/manifest.json",
+    "manifest_sha256": "sha256:6a87a790231c3845431eb2860f14f27fc5ea28007a08191647a379923541431e",
+    "consent_receipts": [
+      {
+        "path": "receipts/consent-001.json",
+        "sha256": "sha256:9a948cab246f47359900d52f828e55ce37643bb5b5299169115f06e35d617e7d"
+      }
+    ],
+    "redaction_reports": [
+      {
+        "path": "reports/redaction-report.json",
+        "sha256": "sha256:f372acec58a62ff8f7e154890a90d1876139c589dc74267dfbf07de0111c2db9"
+      }
+    ],
+    "signed_at": "2026-07-06T15:05:53.729Z",
+    "consent_affirmation": "The signer affirms that the listed consent receipts were accurate and in force for this package when it was signed."
+  },
+  "signature": "mp/+yfGY/TCii0FfPaj58l96wucCSVWWMMcpz6/FaSYtrlOb+GXkNQucFnuNwKaA0NBSkFxX0nsHmKX8xo+LCw=="
+}

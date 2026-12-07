@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opendata4all.org/schemas/package-signature.schema.json",
+  "title": "OD4A Package Signature",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "algorithm",
+    "public_key",
+    "payload",
+    "signature"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "algorithm": {
+      "const": "ed25519"
+    },
+    "public_key": {
+      "type": "string",
+      "pattern": "^-----BEGIN PUBLIC KEY-----\\n[A-Za-z0-9+/=\\n]+-----END PUBLIC KEY-----\\n?$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "package_id",
+        "manifest_path",
+        "manifest_sha256",
+        "consent_receipts",
+        "redaction_reports",
+        "signed_at",
+        "consent_affirmation"
+      ],
+      "properties": {
+        "kind": {
+          "const": "od4a-package-signature"
+        },
+        "package_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_path": {
+          "const": "metadata/manifest.json"
+        },
+        "manifest_sha256": {
+          "$ref": "#/$defs/sha256_digest"
+        },
+        "consent_receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signed_file"
+          }
+        },
+        "redaction_reports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/signed_file"
+          }
+        },
+        "signed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "consent_affirmation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]+={0,2}$"
+    }
+  },
+  "$defs": {
+    "sha256_digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "signed_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256_digest"
+        }
+      }
+    }
+  }
+}

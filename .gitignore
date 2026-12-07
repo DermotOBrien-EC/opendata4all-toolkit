@@ -1,0 +1,26 @@
+# Local artifacts
+.DS_Store
+.env
+.env.*
+*.log
+
+# Node
+node_modules/
+*.tgz
+
+# Claude session memory (tooling state, not project content)
+/memory/
+
+# OD4A local data — donated packages and staging never belong in this repo
+.od4a/
+*.od4a.zip
+resources/raw/
+raw-vault/
+local-review/
+
+# Generated repo-root reports that may contain sensitive samples
+# (patterns with a slash are root-anchored; example fixture reports under
+# examples/*/reports/ are unaffected)
+reports/*.html
+reports/*.json
+reports/*.jsonl
