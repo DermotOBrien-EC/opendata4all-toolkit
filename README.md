@@ -162,6 +162,20 @@ publication at any depth even when the manifest is stale.
 - `docs/`: architecture, privacy, consent, adapter, validation, and roadmap
   documentation.
 
+## Data protection
+
+opendata4all is designed to support the principles of the EU General Data Protection Regulation (GDPR). It is a tool, not a compliance guarantee: whoever collects or publishes donations is the controller and needs their own legal basis, transparency notice and, where required, a data protection impact assessment (DPIA). The project has not had a formal legal review.
+
+How the design maps to GDPR principles:
+
+- **Data protection by design and by default (Art. 25):** scanning and redaction run locally; redaction is fail-closed (fields not on the allowlist are dropped, not masked); nothing leaves the machine until an explicit publish command.
+- **Consent (Art. 7):** consent receipts are informed, granular and recorded, bound to the exact manifest bytes, and can be withdrawn.
+- **Data minimisation and purpose limitation (Art. 5):** allowlist projection keeps only known fields, and release tiers separate public, controlled-research and quarantined data.
+- **Special categories of data (Art. 9):** sensitive or highly identifying records are routed to controlled access or quarantine, never to public release.
+- **Anonymisation (Recital 26):** redacted data is not described as anonymous without a separate anonymisation assessment, and pseudonymised data is treated as personal data.
+
+Limits: withdrawing consent blocks future publication of a package, but it cannot recall copies that have already been published or downloaded. See [docs/privacy-model.md](docs/privacy-model.md) and [docs/consent-model.md](docs/consent-model.md).
+
 ## License
 
 Code is licensed under Apache-2.0. Dataset releases, examples, schemas, docs,

@@ -73,7 +73,7 @@ Examples:
 
 ## Legal Baseline
 
-The project is designed to support GDPR-style requirements: purpose limitation,
+The project is designed to support GDPR principles: purpose limitation,
 data minimization, storage limitation, integrity and confidentiality,
 accountability, rights handling, and documented consent. Legal review is still
 required before accepting real donations.
